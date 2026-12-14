@@ -1,2 +1,2 @@
-echo "__pycache__/" >> .gitignore
-echo "compactado.wg" >> .gitignore
+__pycache__/
+compactado.wg
