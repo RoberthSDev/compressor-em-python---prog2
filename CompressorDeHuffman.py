@@ -185,7 +185,7 @@ def descompactar(raiz, tam_original, nome_arquivo="compactado.wg"):
 
     return "".join(partes_texto)
 
-nome_arquivo_entrada = "entrada.txt"
+nome_arquivo_entrada = "teste_leitura.txt"
 nome_arquivo_saida = "compactado.wg"
 
 with open(nome_arquivo_entrada, "r", encoding="utf-8") as arquivo:
