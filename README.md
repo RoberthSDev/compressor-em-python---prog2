@@ -87,7 +87,7 @@ Seguindo o exemplo acima:
 2. Execute o script principal do projeto:
 
 ```bash
-python [nome_do_arquivo_principal.py]
+python CompressorDeHuffman.py
 ```
 
 3. Informe o arquivo de entrada `[caminho_arquivo_entrada.txt]` (ou texto) conforme solicitado pelo programa para gerar o arquivo compactado `[caminho_arquivo_saida.bin]` e testar a decodificação.
