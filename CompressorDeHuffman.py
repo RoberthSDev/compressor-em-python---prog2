@@ -1,7 +1,14 @@
 def montar_tabela_frequencia(texto):
+    """
+    Descrição: Conta a frequência de cada caractere no texto.
+    Parâmetros:
+        texto (str): Texto original a ser analisado.
+    Retorno:
+        dict: Dicionário mapeando cada caractere (str) à sua frequência (int).
+    """
     frequencia = {}
     for caractere in texto:
-        if caractere in frequencia:           
+        if caractere in frequencia:
             frequencia[caractere] += 1
         else:
             frequencia[caractere] = 1
@@ -15,11 +22,18 @@ def imprimir_tabela_frequencia(frequencia):
 
 
 def preencher_lista(frequencia):
+    """
+    Descrição: Cria e ordena a lista inicial de nós a partir da tabela de frequência.
+    Parâmetros:
+        frequencia (dict): Dicionário com caracteres e suas frequências.
+    Retorno:
+        list: Lista de nós no formato [frequencia, caractere, esq, dir] ordenada pela frequência.
+    """
     lista = []
     for caractere, freq in frequencia.items():
         novo_no = [freq, caractere, None, None]
         lista.append(novo_no)
-    
+
     lista.sort()
     return lista
 
@@ -31,6 +45,13 @@ def imprimir_lista(lista):
 
 
 def montar_arvore(lista):
+    """
+    Descrição: Constrói a árvore binária de Huffman unindo os nós de menor frequência.
+    Parâmetros:
+        lista (list): Lista ordenada de nós.
+    Retorno:
+        list: Nó raiz da árvore de Huffman no formato [frequencia, caractere, esq, dir].
+    """
     while len(lista) > 1:
         primeiro = lista[0]
         segundo = lista[1]
@@ -54,6 +75,15 @@ def imprimir_arvore(raiz, tam):
 
 
 def gerar_dicionario(dicionario, raiz, caminho):
+    """
+    Descrição: Percorre a árvore recursivamente para gerar o código binário ('0' e '1') de cada caractere.
+    Parâmetros:
+        dicionario (dict): Dicionário que armazenará os pares {caractere: codigo_binario}.
+        raiz (list): Nó atual da árvore de Huffman.
+        caminho (str): Sequência acumulada de '0's (esquerda) e '1's (direita).
+    Retorno:
+        None
+    """
     if raiz[2] is None and raiz[3] is None:
         if caminho == "":
             dicionario[raiz[1]] = "0"
@@ -71,6 +101,14 @@ def imprimir_dicionario(dicionario):
 
 
 def codificar(dicionario, texto):
+    """
+    Descrição: Converte o texto original em uma string de bits ('0' e '1') usando o dicionário de Huffman.
+    Parâmetros:
+        dicionario (dict): Dicionário com os códigos binários de cada caractere.
+        texto (str): Texto original a ser codificado.
+    Retorno:
+        str: String contendo a sequência de bits codificada.
+    """
     partes_codigo = []
     for caractere in texto:
         partes_codigo.append(dicionario[caractere])
@@ -148,7 +186,7 @@ def descompactar(raiz, tam_original, nome_arquivo="compactado.wg"):
     return "".join(partes_texto)
 
 
-texto = "Vamos aprender programação"
+texto = "aaaaabbbbcccdde"
 
 tabela_frequencia = montar_tabela_frequencia(texto)
 imprimir_tabela_frequencia(tabela_frequencia)
