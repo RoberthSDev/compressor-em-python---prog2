@@ -185,29 +185,36 @@ def descompactar(raiz, tam_original, nome_arquivo="compactado.wg"):
 
     return "".join(partes_texto)
 
+nome_arquivo_entrada = "entrada.txt"
+nome_arquivo_saida = "compactado.wg"
 
-texto = "aaaaabbbbcccdde"
+with open(nome_arquivo_entrada, "r", encoding="utf-8") as arquivo:
+    texto = arquivo.read()
 
-tabela_frequencia = montar_tabela_frequencia(texto)
-imprimir_tabela_frequencia(tabela_frequencia)
+if not texto:
+    print("O arquivo entrada.txt está vazio.")
+else:
+    tabela_frequencia = montar_tabela_frequencia(texto)
+    imprimir_tabela_frequencia(tabela_frequencia)
 
-lista = preencher_lista(tabela_frequencia)
-imprimir_lista(lista)
+    lista = preencher_lista(tabela_frequencia)
+    imprimir_lista(lista)
 
-arvore = montar_arvore(lista)
-print("\n\tArvore de Huffman")
-imprimir_arvore(arvore, 0)
+    arvore = montar_arvore(lista)
+    print("\n\tArvore de Huffman")
+    imprimir_arvore(arvore, 0)
 
-dicionario = {}
-gerar_dicionario(dicionario, arvore, "")
-imprimir_dicionario(dicionario)
+    dicionario = {}
+    gerar_dicionario(dicionario, arvore, "")
+    imprimir_dicionario(dicionario)
 
-codificado = codificar(dicionario, texto)
-print(f"\n\tTexto codificado: {codificado}")
+    codificado = codificar(dicionario, texto)
+    print(f"\n\tTexto codificado: {codificado}")
 
-decodificado = decodificar(codificado, arvore)
-print(f"\n\tTexto decodificado: {decodificado}")
+    decodificado = decodificar(codificado, arvore)
+    print(f"\n\tTexto decodificado: {decodificado}")
 
-compactar(codificado, "compactado.wg")
-texto_arquivo = descompactar(arvore, len(texto), "compactado.wg")
-print(f"\n\tTexto descompactado do arquivo: {texto_arquivo}")
+    compactar(codificado, nome_arquivo_saida)
+    texto_arquivo = descompactar(arvore, len(texto), nome_arquivo_saida)
+    print(f"\n\tTexto descompactado do arquivo: {texto_arquivo}")
+    
